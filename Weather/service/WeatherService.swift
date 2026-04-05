@@ -8,10 +8,10 @@
 import Foundation
 
 struct WeatherService {
-    let key = "b79de1a9921c0b9567a53eee463f67e5"
-    
+    let apiKey = Bundle.main.object(forInfoDictionaryKey: "MY_API_KEY") as? String
+
     func getWeather(city :String) async throws -> WeatherResponse{
-        let endpoint = "https://api.openweathermap.org/data/2.5/weather?q=\(city)&appid=\(key)&units=metric"
+        let endpoint = "https://api.openweathermap.org/data/2.5/weather?q=\(city)&appid=\(apiKey ?? "bulunamadı")&units=metric"
 
         guard let url = URL(string: endpoint) else {
             throw WeatherError.invalidError
@@ -24,6 +24,7 @@ struct WeatherService {
         do {
             let decoder = JSONDecoder()
             return try decoder.decode(WeatherResponse.self,from:data)
+
         }catch {
             throw WeatherError.invalidData
         }

@@ -1,0 +1,11 @@
+//
+//  Config.xcconfig
+//  Weather
+//
+//  Created by rojin on 5.04.2026.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
+
+API_KEY=f64536f577ef8bca89b88c749b21816b
