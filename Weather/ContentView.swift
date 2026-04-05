@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var isDark = false
+    @StateObject private var viewModel = WeatherViewModel()
     var weatherList : [WeatherModel]
     @State private var weather: WeatherModel
     @State private var curretnIndex: Int = 0
@@ -19,15 +20,16 @@ struct ContentView: View {
         _weather         = State(initialValue: weatherList[0])
     }
 
-
     var body: some View {
         ZStack(alignment: .topTrailing){
             BackgroundView(isDark: isDark)
-
             VStack{
-                TextView(title:"Cupertino, CA" ,size: 40).padding()
-                MainWeatherView(image:weather.image, temp:weather.temp)
-
+                TextView(title:viewModel.weather?.name ?? "" ,size: 40).padding()
+                AsyncImage(url: viewModel.weather?.weather.first?.iconURL)
+                    .frame( width: 180, height: 180)
+                TextView(title:viewModel.weather?.weather.first?.description ?? "",size: 32)
+                Spacer()
+//                MainWeatherView(image:weather.image, temp:weather.temp)
                 ScrollView(.horizontal,showsIndicators: false,){
                     LazyHStack(spacing: 8){
                         ForEach(weatherList) { weather in
@@ -60,6 +62,8 @@ struct ContentView: View {
             .tint(.white)
             .clipShape(Circle())
 
+        }.task {
+            await viewModel.fetchWeather()
         }
     }
 }
